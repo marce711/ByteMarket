@@ -1,0 +1,7 @@
+'use client';
+import { useCart } from '../hooks/useCart';
+import { formatCurrency } from '@/shared/utils/formatters';
+export function CartAside({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { items, count, total, changeQuantity, remove } = useCart();
+  return <div className={`cart-overlay ${open ? 'is-open' : ''}`} onMouseDown={onClose}><aside className="cart-aside" aria-label="Carrito de compras" onMouseDown={event => event.stopPropagation()}><header className="cart-aside-header"><div><p className="eyebrow">Tu selección</p><h2>Carrito <em>({count})</em></h2></div><button onClick={onClose} aria-label="Cerrar carrito">×</button></header>{items.length === 0 ? <div className="empty-cart"><span>🛍</span><h3>Tu carrito está vacío</h3><p>Agrega productos para comenzar.</p></div> : <><div className="aside-items">{items.map(item => <article className="aside-item" key={item.id}><img src={item.image} alt={item.name}/><div><h3>{item.name}</h3><p>{formatCurrency(item.price)}</p><div className="quantity"><button onClick={() => changeQuantity(item.id, -1)}>−</button><b>{item.quantity}</b><button onClick={() => changeQuantity(item.id, 1)}>+</button></div></div><button className="delete" onClick={() => remove(item.id)}>×</button></article>)}</div><div className="aside-total"><div><span>Total a pagar</span><strong>{formatCurrency(total)}</strong></div><button className="button">Finalizar compra →</button></div></>}</aside></div>;
+}
